@@ -18,10 +18,10 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/infrapi/lib/pkg/auth"
-	"github.com/infrapi/lib/pkg/listener"
-	"github.com/infrapi/lib/pkg/logger"
-	"github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/auth"
+	"github.com/infrapi/kut/pkg/listener"
+	"github.com/infrapi/kut/pkg/logger"
+	"github.com/infrapi/kut/pkg/server"
 
 	"github.com/infrapi/ulgen/internal/config"
 	"github.com/infrapi/ulgen/internal/gateway"

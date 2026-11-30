@@ -1,5 +1,5 @@
 // Package config is ulgen's settings, read from the dotenv file
-// INFRAPI_CONFIG_DOTENV_FILE names (.env when unset): infrapi/lib's own
+// INFRAPI_CONFIG_DOTENV_FILE names (.env when unset): infrapi/kut's own
 // INFRAPI_APP_* keys, and ulgen's, INFRAPI_ULGEN_*.
 package config
 
@@ -8,15 +8,15 @@ import (
 	"regexp"
 	"time"
 
-	libconfig "github.com/infrapi/lib/pkg/config"
+	kutconfig "github.com/infrapi/kut/pkg/config"
 )
 
 // Config is ulgen's settings.
 type Config struct {
-	// App is infrapi/lib's: the name, platform, listen address, public URL,
+	// App is infrapi/kut's: the name, platform, listen address, public URL,
 	// logs, CORS... (INFRAPI_APP_*). AppUrl is where MCP clients reach ulgen:
 	// the resource their tokens are for.
-	App *libconfig.AppConfig
+	App *kutconfig.AppConfig
 	// API is ulgen's own API group: its endpoints are under
 	// /apis/<API>/v1, its MCP endpoint <root>/-/mcp. INFRAPI_ULGEN_API.
 	API string
@@ -49,7 +49,7 @@ func (c *Config) Root() string { return "/apis/" + c.API + "/v1" }
 
 // Load reads the settings, and fails on a missing or invalid one.
 func Load() (*Config, error) {
-	vars, err := libconfig.NewConfig()
+	vars, err := kutconfig.NewConfig()
 	if err != nil {
 		return nil, err
 	}
@@ -57,35 +57,35 @@ func Load() (*Config, error) {
 }
 
 // FromVariables reads the settings from vars.
-func FromVariables(vars *libconfig.Variables) (*Config, error) {
+func FromVariables(vars *kutconfig.Variables) (*Config, error) {
 	app, err := vars.GetAppConfig()
 	if err != nil {
 		return nil, err
 	}
 	c := &Config{App: app}
-	if c.API, err = vars.GetString(&libconfig.VariableOpts{Key: "INFRAPI_ULGEN_API", Validator: "fqdn"}); err != nil {
+	if c.API, err = vars.GetString(&kutconfig.VariableOpts{Key: "INFRAPI_ULGEN_API", Validator: "fqdn"}); err != nil {
 		return nil, err
 	}
-	if c.AuthURL, err = vars.GetString(&libconfig.VariableOpts{Key: "INFRAPI_ULGEN_AUTH_URL", Validator: "url"}); err != nil {
+	if c.AuthURL, err = vars.GetString(&kutconfig.VariableOpts{Key: "INFRAPI_ULGEN_AUTH_URL", Validator: "url"}); err != nil {
 		return nil, err
 	}
-	if c.AuthCacheTTL, err = vars.GetDuration(&libconfig.VariableOpts{Key: "INFRAPI_ULGEN_AUTH_CACHE_TTL", Default: "1m"}); err != nil {
+	if c.AuthCacheTTL, err = vars.GetDuration(&kutconfig.VariableOpts{Key: "INFRAPI_ULGEN_AUTH_CACHE_TTL", Default: "1m"}); err != nil {
 		return nil, err
 	}
-	if c.GatewayURL, err = vars.GetString(&libconfig.VariableOpts{Key: "INFRAPI_ULGEN_GATEWAY_URL", Default: c.AuthURL, Validator: "url"}); err != nil {
+	if c.GatewayURL, err = vars.GetString(&kutconfig.VariableOpts{Key: "INFRAPI_ULGEN_GATEWAY_URL", Default: c.AuthURL, Validator: "url"}); err != nil {
 		return nil, err
 	}
-	if c.Resource, err = vars.GetString(&libconfig.VariableOpts{Key: "INFRAPI_ULGEN_RESOURCE", Optional: true, Validator: "omitempty,url"}); err != nil {
+	if c.Resource, err = vars.GetString(&kutconfig.VariableOpts{Key: "INFRAPI_ULGEN_RESOURCE", Optional: true, Validator: "omitempty,url"}); err != nil {
 		return nil, err
 	}
-	if c.ToolsTTL, err = vars.GetDuration(&libconfig.VariableOpts{Key: "INFRAPI_ULGEN_TOOLS_TTL", Default: "5m"}); err != nil {
+	if c.ToolsTTL, err = vars.GetDuration(&kutconfig.VariableOpts{Key: "INFRAPI_ULGEN_TOOLS_TTL", Default: "5m"}); err != nil {
 		return nil, err
 	}
 	for _, re := range []struct {
 		key string
 		to  **regexp.Regexp
 	}{{"INFRAPI_ULGEN_APIS_INCLUDE", &c.Include}, {"INFRAPI_ULGEN_APIS_EXCLUDE", &c.Exclude}} {
-		s, err := vars.GetString(&libconfig.VariableOpts{Key: re.key, Optional: true})
+		s, err := vars.GetString(&kutconfig.VariableOpts{Key: re.key, Optional: true})
 		if err != nil {
 			return nil, err
 		}

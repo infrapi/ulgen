@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/infrapi/lib/pkg/auth"
-	infraerrors "github.com/infrapi/lib/pkg/errors"
-	"github.com/infrapi/lib/pkg/server"
-	"github.com/infrapi/lib/pkg/std"
+	"github.com/infrapi/kut/pkg/auth"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
+	"github.com/infrapi/kut/pkg/server"
+	"github.com/infrapi/kut/pkg/std"
 )
 
 // API is an API of the platform that serves MCP.
@@ -54,7 +54,7 @@ type group struct {
 }
 
 // APIs are the registered APIs serves keeps, among those whose spec, as
-// Kayra last read it, has an MCP endpoint (<root>/-/mcp, lib's
+// Kayra last read it, has an MCP endpoint (<root>/-/mcp, Kut's
 // server.MCPPath). Any authenticated caller may read them.
 func (c *Client) APIs(ctx context.Context, token string, serves func(name string) bool) ([]API, error) {
 	doc, err := c.auth.Discover(ctx)

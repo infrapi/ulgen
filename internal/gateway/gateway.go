@@ -1,5 +1,5 @@
 // Package gateway is ulgen: one MCP endpoint in front of the platform's
-// APIs, each of which serves its own (infrapi/lib's mcp, at <root>/-/mcp).
+// APIs, each of which serves its own (infrapi/kut's mcp, at <root>/-/mcp).
 // The APIs are found in Kayra's catalog, with the caller's token; every
 // call goes to its API with the caller's token, and the API checks it, as
 // for any of its routes. ulgen adds list_namespaces, the caller's
@@ -20,10 +20,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/infrapi/lib/pkg/auth"
-	infraerrors "github.com/infrapi/lib/pkg/errors"
-	"github.com/infrapi/lib/pkg/logger"
-	"github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/auth"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
+	"github.com/infrapi/kut/pkg/logger"
+	"github.com/infrapi/kut/pkg/server"
 
 	"github.com/infrapi/ulgen/internal/kayra"
 	"github.com/infrapi/ulgen/internal/metrics"

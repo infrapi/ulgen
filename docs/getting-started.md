@@ -14,7 +14,7 @@ You need:
 - a [Kayra](https://infrapi.github.io/kayra/) with its OAuth authorization
   server enabled, for MCP clients to log in
   ([Authorization server](https://infrapi.github.io/kayra/architecture/auth/oauth2-server/));
-- at least one API built on infrapi/lib that serves MCP, registered in Kayra:
+- at least one API built on infrapi/kut that serves MCP, registered in Kayra:
   the `compute` API of [Develop an API](https://infrapi.github.io/cli/develop/develop-an-api/),
   or a tofu-api;
 - a gateway in front of them (APISIX, say), where Ülgen will be routed too.
@@ -72,7 +72,7 @@ go build -o ulgen ./cmd/ulgen
 
 ## 2. Configure
 
-Ülgen reads a dotenv file, `INFRAPI_CONFIG_DOTENV_FILE`, as every infrapi/lib
+Ülgen reads a dotenv file, `INFRAPI_CONFIG_DOTENV_FILE`, as every infrapi/kut
 service does. From [`ulgen.env.example`](https://github.com/infrapi/ulgen/blob/main/ulgen.env.example):
 
 ```bash

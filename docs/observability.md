@@ -8,7 +8,7 @@ weight: 60
 
 ## Audit log
 
-Ülgen logs as every infrapi/lib service (`INFRAPI_APP_LOG_FORMAT`,
+Ülgen logs as every infrapi/kut service (`INFRAPI_APP_LOG_FORMAT`,
 `INFRAPI_APP_LOG_LEVEL`). Each tool call is one `tool call` line:
 
 | Field | |
@@ -24,7 +24,7 @@ weight: 60
 {"level":"info","msg":"tool call","user":"jdoe","api":"compute.infrapi.io","tool":"get_vm","namespace":"acme","outcome":"ok","duration_ms":38,"request_id":"5f0c9a7e-…"}
 ```
 
-Every request is also in infrapi/lib's access log.
+Every request is also in infrapi/kut's access log.
 
 ## Following a request
 
@@ -35,7 +35,7 @@ caller's `Traceparent`: one request is followed through the gateway's,
 
 ## Metrics
 
-`<root>/-/metrics`, as every infrapi/lib service: the HTTP requests
+`<root>/-/metrics`, as every infrapi/kut service: the HTTP requests
 (`http_requests_total`, `http_request_duration_seconds`), the Go runtime's
 and the process's, and Ülgen's:
 

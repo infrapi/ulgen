@@ -11,8 +11,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/infrapi/lib/pkg/auth"
-	infraerrors "github.com/infrapi/lib/pkg/errors"
+	"github.com/infrapi/kut/pkg/auth"
+	infraerrors "github.com/infrapi/kut/pkg/errors"
 
 	"github.com/infrapi/ulgen/internal/kayra"
 )

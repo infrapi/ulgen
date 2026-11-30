@@ -17,11 +17,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/infrapi/lib/pkg/auth"
-	libconfig "github.com/infrapi/lib/pkg/config"
-	"github.com/infrapi/lib/pkg/logger"
-	"github.com/infrapi/lib/pkg/mcp"
-	"github.com/infrapi/lib/pkg/server"
+	"github.com/infrapi/kut/pkg/auth"
+	kutconfig "github.com/infrapi/kut/pkg/config"
+	"github.com/infrapi/kut/pkg/logger"
+	"github.com/infrapi/kut/pkg/mcp"
+	"github.com/infrapi/kut/pkg/server"
 
 	"github.com/infrapi/ulgen/internal/gateway"
 	"github.com/infrapi/ulgen/internal/kayra"
@@ -93,9 +93,9 @@ func (k *fakeKayra) start(t *testing.T) *httptest.Server {
 	return srv
 }
 
-func appConfig(t *testing.T, name, url string) *libconfig.AppConfig {
+func appConfig(t *testing.T, name, url string) *kutconfig.AppConfig {
 	t.Helper()
-	cfg, err := libconfig.NewConfigFromMap(map[string]string{
+	cfg, err := kutconfig.NewConfigFromMap(map[string]string{
 		"INFRAPI_APP_NAME": name, "INFRAPI_APP_PLATFORM": "sandbox", "INFRAPI_APP_REGION": "eu-west-1",
 		"INFRAPI_APP_LOCATION": "dc1", "INFRAPI_APP_FQDN": name + ".example.com", "INFRAPI_APP_URL": url,
 	}, "test.env").GetAppConfig()
@@ -103,7 +103,7 @@ func appConfig(t *testing.T, name, url string) *libconfig.AppConfig {
 	return cfg
 }
 
-// computeAPI is an infrapi/lib API with its MCP endpoint: reading a VM, as
+// computeAPI is an infrapi/kut API with its MCP endpoint: reading a VM, as
 // jdoe only, in acme only, recording the headers it was called with.
 type computeAPI struct {
 	mu      sync.Mutex

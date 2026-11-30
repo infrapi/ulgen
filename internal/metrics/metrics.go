@@ -1,7 +1,7 @@
 // Package metrics is ulgen's Prometheus metrics: what callers do (tool
 // calls by API, tool and outcome, their durations), what ulgen asks Kayra,
 // and the tools it serves. Registered on the registerer New is given, the
-// default one in ulgen: infrapi/lib serves it at <root>/-/metrics, with the
+// default one in ulgen: infrapi/kut serves it at <root>/-/metrics, with the
 // HTTP requests' and the Go runtime's.
 package metrics
 

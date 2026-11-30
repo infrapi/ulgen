@@ -7,7 +7,7 @@ weight: 10
 # Ülgen
 
 Ülgen is one MCP endpoint in front of the platform's APIs. Every API built
-on [infrapi/lib](https://infrapi.github.io/lib/) serves its own MCP endpoint,
+on [infrapi/kut](https://infrapi.github.io/kut/) serves its own MCP endpoint,
 `<root>/-/mcp`. Ülgen finds these APIs in Kayra's catalog and serves all
 their tools behind a single endpoint. An AI agent connects once, logs in at
 Kayra once, and reaches every API.
@@ -37,14 +37,14 @@ the token, Kayra's RBAC, the contract. Ülgen adds:
 - **Traceable**: one audit line per call, the request id passed on to the
   API, Prometheus metrics.
 
-Ülgen is an infrapi/lib service like the others: the same settings
+Ülgen is an infrapi/kut service like the others: the same settings
 (`INFRAPI_APP_*`, then its own `INFRAPI_ULGEN_*`), the same operational
 endpoints (`-/healthz`, `-/metrics`...), the same errors.
 
 An MCP server that is not an infrapi API, mcp-grafana for one, is served
 through an API that bridges it: tofu-api's
-[`mcp.bridges`](https://infrapi.github.io/tofu-api/mcp/), or lib's
-[mcp/bridge](https://infrapi.github.io/lib/packages/mcp/). Its tools are then
+[`mcp.bridges`](https://infrapi.github.io/tofu-api/mcp/), or Kut's
+[mcp/bridge](https://infrapi.github.io/kut/packages/mcp/). Its tools are then
 resources of that API, granted per namespace by Kayra's roles.
 
 ## Where to start

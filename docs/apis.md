@@ -15,7 +15,7 @@ default), Ülgen asks Kayra with the caller's token:
    read them. Kayra's own groups are left out, and so is Ülgen's.
 2. For each, the contract Kayra last read from it:
    `GET /apis/catalog.<domain>/v1/apiregistrations/<api>/openapi.json`.
-   An API whose contract has `/apis/<api>/<version>/-/mcp`, infrapi/lib's
+   An API whose contract has `/apis/<api>/<version>/-/mcp`, infrapi/kut's
    `server.MCPPath`, is served. An API Kayra has not read yet is left out
    until the next listing.
 
@@ -23,7 +23,7 @@ default), Ülgen asks Kayra with the caller's token:
 expressions on the API's whole name, narrow the APIs served.
 
 Ülgen then lists each API's tools at
-`<INFRAPI_ULGEN_GATEWAY_URL>/apis/<api>/<version>/-/mcp`. An infrapi/lib
+`<INFRAPI_ULGEN_GATEWAY_URL>/apis/<api>/<version>/-/mcp`. An infrapi/kut
 API's MCP endpoint answers its tool list without a token; Ülgen sends the
 caller's anyway, for an API that asks for one. An API that fails to list
 keeps the tools it had. Kayra failing keeps every API as it was.
@@ -66,6 +66,6 @@ An MCP server with no notion of namespace or RBAC, mcp-grafana for one, is
 served through an API that bridges it. Its tools are then routes of that
 API, resources such as `mcp-prometheus` that Kayra's roles grant per
 namespace, each call made with the namespace's own credential: tofu-api's
-[`mcp.bridges`](https://infrapi.github.io/tofu-api/mcp/), lib's
-[mcp/bridge](https://infrapi.github.io/lib/packages/mcp/). Ülgen serves them
+[`mcp.bridges`](https://infrapi.github.io/tofu-api/mcp/), Kut's
+[mcp/bridge](https://infrapi.github.io/kut/packages/mcp/). Ülgen serves them
 as any other tool of that API.

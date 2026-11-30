@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: Every setting of Ülgen, infrapi/lib's INFRAPI_APP_* and its own INFRAPI_ULGEN_*, with its default.
+description: Every setting of Ülgen, infrapi/kut's INFRAPI_APP_* and its own INFRAPI_ULGEN_*, with its default.
 weight: 70
 ---
 
@@ -16,11 +16,11 @@ ulgen -version
 setting stops it, naming the key and the file. A commented example is
 [`ulgen.env.example`](https://github.com/infrapi/ulgen/blob/main/ulgen.env.example).
 
-## infrapi/lib's
+## infrapi/kut's
 
-`INFRAPI_APP_*`, as for every infrapi/lib service: the name, platform,
-region, listen address, logs, CORS... See lib's
-[config](https://infrapi.github.io/lib/packages/config/). For Ülgen:
+`INFRAPI_APP_*`, as for every infrapi/kut service: the name, platform,
+region, listen address, logs, CORS... See Kut's
+[config](https://infrapi.github.io/kut/packages/config/). For Ülgen:
 
 | Key | |
 |---|---|

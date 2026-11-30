@@ -7,7 +7,7 @@ weight: 40
 # Callers
 
 Every request to an MCP endpoint carries the caller's bearer token. Ülgen
-resolves it with Kayra (`/oauth2/userinfo`), through infrapi/lib's
+resolves it with Kayra (`/oauth2/userinfo`), through infrapi/kut's
 `auth.Client`, and keeps the answer for `INFRAPI_ULGEN_AUTH_CACHE_TTL`
 (1 minute by default).
 
@@ -34,7 +34,7 @@ gateway but the route to Ülgen. Kayra's side is its
 
 A token of Kayra's authorization server is issued for a resource, its
 `aud`: the one the protected resource metadata names, which the client asks
-for. Ülgen passes the caller's token on to the APIs, and an infrapi/lib API
+for. Ülgen passes the caller's token on to the APIs, and an infrapi/kut API
 accepts it only when its `aud` is the API's URL or a URL the API is under.
 A token for Ülgen's own URL (`<gateway>/apis/mcp.infrapi.io/v1`) would be
 refused by every API.

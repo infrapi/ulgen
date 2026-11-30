@@ -9,8 +9,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/infrapi/lib/pkg/logger"
-	"github.com/infrapi/lib/pkg/std"
+	"github.com/infrapi/kut/pkg/logger"
+	"github.com/infrapi/kut/pkg/std"
 )
 
 // callTimeout bounds one upstream HTTP request.

@@ -1,7 +1,7 @@
 # Ülgen
 
 One MCP endpoint in front of the platform's APIs. Every API built on
-[infrapi/lib](https://github.com/infrapi/lib) serves its own MCP endpoint
+[infrapi/kut](https://github.com/infrapi/kut) serves its own MCP endpoint
 (`<root>/-/mcp`); Ülgen finds them in [Kayra](https://github.com/infrapi/kayra)'s
 catalog and serves all their tools behind one endpoint, every call made with
 the caller's own token: each API checks it, as for any of its routes.
@@ -25,7 +25,7 @@ MCP client ──Bearer <caller's token>──► ulgen ──► compute.infrap
   Prometheus metrics at `<root>/-/metrics`.
 
 An MCP server that is not an infrapi API (mcp-grafana) is served through one
-that bridges it: tofu-api's `mcp.bridges`, lib's `mcp/bridge`.
+that bridges it: tofu-api's `mcp.bridges`, Kut's `mcp/bridge`.
 
 ## Run
 

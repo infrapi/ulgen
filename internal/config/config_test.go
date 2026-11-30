@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	libconfig "github.com/infrapi/lib/pkg/config"
+	kutconfig "github.com/infrapi/kut/pkg/config"
 
 	"github.com/infrapi/ulgen/internal/config"
 )
@@ -28,7 +28,7 @@ func load(t *testing.T, extra map[string]string) (*config.Config, error) {
 			delete(v, k)
 		}
 	}
-	return config.FromVariables(libconfig.NewConfigFromMap(v, "ulgen.env"))
+	return config.FromVariables(kutconfig.NewConfigFromMap(v, "ulgen.env"))
 }
 
 // The defaults: Kayra is the gateway, every API, 1m and 5m.
