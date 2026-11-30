@@ -20,6 +20,7 @@ archives:
       ulgen_{{ .Version }}_{{ .Os }}_{{ .Arch }}
     formats: [tar.gz]
     files:
+      - LICENSE
       - README.md
       - ulgen.env.example
 
@@ -51,6 +52,7 @@ dockers_v2:
       org.opencontainers.image.version: "{{ .Version }}"
       org.opencontainers.image.revision: "{{ .FullCommit }}"
       org.opencontainers.image.created: "{{ .Date }}"
+      org.opencontainers.image.licenses: Apache-2.0
 
 # go-semantic-release (infrapi/ci's workflow) tags and creates the GitHub
 # release with its own notes before this runs: append the built artifacts
