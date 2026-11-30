@@ -65,7 +65,7 @@ API by API.
 An MCP server with no notion of namespace or RBAC, mcp-grafana for one, is
 served through an API that bridges it. Its tools are then routes of that
 API, resources such as `mcp-prometheus` that Kayra's roles grant per
-namespace, each call made with the namespace's own credential: tofu-api's
-[`mcp.bridges`](https://infrapi.github.io/tofu-api/mcp/), Kut's
+namespace, each call made with the namespace's own credential: Mergen's
+[`mcp.bridges`](https://infrapi.github.io/mergen/mcp/), Kut's
 [mcp/bridge](https://infrapi.github.io/kut/packages/mcp/). Ülgen serves them
 as any other tool of that API.

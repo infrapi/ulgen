@@ -15,7 +15,7 @@ Kayra once, and reaches every API.
 ```text
 MCP client ──Bearer <caller's token>──► ulgen ──► compute.infrapi.io/v1/-/mcp
                                           │   ──► grafana.infrapi.io/v1/-/mcp
-                                          │        (mcp-grafana bridged by tofu-api)
+                                          │        (mcp-grafana bridged by Mergen)
                                           └─ Kayra: who calls, which APIs, which namespaces
 ```
 
@@ -42,8 +42,8 @@ the token, Kayra's RBAC, the contract. Ülgen adds:
 endpoints (`-/healthz`, `-/metrics`...), the same errors.
 
 An MCP server that is not an infrapi API, mcp-grafana for one, is served
-through an API that bridges it: tofu-api's
-[`mcp.bridges`](https://infrapi.github.io/tofu-api/mcp/), or Kut's
+through an API that bridges it: Mergen's
+[`mcp.bridges`](https://infrapi.github.io/mergen/mcp/), or Kut's
 [mcp/bridge](https://infrapi.github.io/kut/packages/mcp/). Its tools are then
 resources of that API, granted per namespace by Kayra's roles.
 

@@ -25,7 +25,7 @@ MCP client ──Bearer <caller's token>──► ulgen ──► compute.infrap
   Prometheus metrics at `<root>/-/metrics`.
 
 An MCP server that is not an infrapi API (mcp-grafana) is served through one
-that bridges it: tofu-api's `mcp.bridges`, Kut's `mcp/bridge`.
+that bridges it: Mergen's `mcp.bridges`, Kut's `mcp/bridge`.
 
 ## Run
 

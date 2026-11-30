@@ -16,7 +16,7 @@ You need:
   ([Authorization server](https://infrapi.github.io/kayra/architecture/auth/oauth2-server/));
 - at least one API built on infrapi/kut that serves MCP, registered in Kayra:
   the `compute` API of [Develop an API](https://infrapi.github.io/cli/develop/develop-an-api/),
-  or a tofu-api;
+  or a Mergen;
 - a gateway in front of them (APISIX, say), where Ülgen will be routed too.
 
 `infrapi-cli`, to check what Kayra knows:
