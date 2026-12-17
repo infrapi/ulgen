@@ -28,7 +28,7 @@ client ──► ulgen <root>/-/mcp  Bearer <token>
 Ülgen serves the metadata itself, at `<root>/-/oauth-protected-resource` and
 `/.well-known/oauth-protected-resource<root>`: nothing to set up on the
 gateway but the route to Ülgen. Kayra's side is its
-[authorization server](https://infrapi.github.io/kayra/architecture/auth/oauth2-server/).
+[authorization server](https://infrapi.io/products/kayra/docs/architecture/auth/oauth2-server/).
 
 ## The token's audience
 

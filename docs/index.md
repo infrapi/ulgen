@@ -7,7 +7,7 @@ weight: 10
 # Ülgen
 
 Ülgen is one MCP endpoint in front of the platform's APIs. Every API built
-on [infrapi/kut](https://infrapi.github.io/kut/) serves its own MCP endpoint,
+on [infrapi/kut](https://infrapi.io/products/kut/docs/) serves its own MCP endpoint,
 `<root>/-/mcp`. Ülgen finds these APIs in Kayra's catalog and serves all
 their tools behind a single endpoint. An AI agent connects once, logs in at
 Kayra once, and reaches every API.
@@ -43,8 +43,8 @@ endpoints (`-/healthz`, `-/metrics`...), the same errors.
 
 An MCP server that is not an infrapi API, mcp-grafana for one, is served
 through an API that bridges it: Mergen's
-[`mcp.bridges`](https://infrapi.github.io/mergen/mcp/), or Kut's
-[mcp/bridge](https://infrapi.github.io/kut/packages/mcp/). Its tools are then
+[`mcp.bridges`](https://infrapi.io/products/mergen/docs/mcp/), or Kut's
+[mcp/bridge](https://infrapi.io/products/kut/docs/packages/mcp/). Its tools are then
 resources of that API, granted per namespace by Kayra's roles.
 
 ## Where to start

@@ -6,7 +6,7 @@ One MCP endpoint in front of the platform's APIs. Every API built on
 catalog and serves all their tools behind one endpoint, every call made with
 the caller's own token: each API checks it, as for any of its routes.
 
-Documentation: [infrapi.github.io/products/ulgen](https://infrapi.github.io/products/ulgen/docs/), from [`docs/`](docs/index.md).
+Documentation: [infrapi.io/products/ulgen](https://infrapi.io/products/ulgen/docs/), from [`docs/`](docs/index.md).
 
 ```text
 MCP client ──Bearer <caller's token>──► ulgen ──► compute.infrapi.io/v1/-/mcp

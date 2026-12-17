@@ -20,7 +20,7 @@ setting stops it, naming the key and the file. A commented example is
 
 `INFRAPI_APP_*`, as for every infrapi/kut service: the name, platform,
 region, listen address, logs, CORS... See Kut's
-[config](https://infrapi.github.io/kut/packages/config/). For Ülgen:
+[config](https://infrapi.io/products/kut/docs/packages/config/). For Ülgen:
 
 | Key | |
 |---|---|

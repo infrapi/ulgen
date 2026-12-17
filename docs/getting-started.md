@@ -11,16 +11,16 @@ Code to it.
 
 You need:
 
-- a [Kayra](https://infrapi.github.io/kayra/) with its OAuth authorization
+- a [Kayra](https://infrapi.io/products/kayra/docs/) with its OAuth authorization
   server enabled, for MCP clients to log in
-  ([Authorization server](https://infrapi.github.io/kayra/architecture/auth/oauth2-server/));
+  ([Authorization server](https://infrapi.io/products/kayra/docs/architecture/auth/oauth2-server/));
 - at least one API built on infrapi/kut that serves MCP, registered in Kayra:
-  the `compute` API of [Develop an API](https://infrapi.github.io/cli/develop/develop-an-api/),
+  the `compute` API of [Develop an API](https://infrapi.io/products/cli/docs/develop/develop-an-api/),
   or a Mergen;
 - a gateway in front of them (APISIX, say), where Ülgen will be routed too.
 
 `infrapi-cli`, to check what Kayra knows:
-[install it](https://infrapi.github.io/cli/getting-started/#1-install).
+[install it](https://infrapi.io/products/cli/docs/getting-started/#1-install).
 
 ## 1. Install
 
