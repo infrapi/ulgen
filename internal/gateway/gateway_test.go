@@ -332,6 +332,31 @@ func TestListNamespaces(t *testing.T) {
 
 // The APIs are listed again after ToolsTTL: one gone takes its tools and
 // its endpoint with it.
+// A tool the client's list holds and this replica's does not, its list
+// older than an API's tools, is called all the same: the unknown tool forces
+// one refresh, which a made-up name does not repeat within forceEvery.
+func TestCallUnknownRefreshes(t *testing.T) {
+	s := newStack(t, time.Hour)
+	all := s.kayra.apis
+	s.kayra.mu.Lock()
+	s.kayra.apis = all[:1]
+	s.kayra.mu.Unlock()
+	session := s.session(t, ulgenRoot+"/-/mcp", "jdoe")
+	assert.Equal(t, []string{"list_namespaces"}, names(t, session), "listed before compute came")
+
+	s.kayra.mu.Lock()
+	s.kayra.apis = all
+	s.kayra.mu.Unlock()
+	res, err := session.CallTool(context.Background(), &sdk.CallToolParams{Name: "compute_get_vm",
+		Arguments: map[string]any{"namespace": "acme", "vm": "web-1"}})
+	require.NoError(t, err)
+	require.False(t, res.IsError, res.Content)
+
+	_, err = session.CallTool(context.Background(), &sdk.CallToolParams{Name: "compute_made_up", Arguments: map[string]any{}})
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "unknown tool")
+}
+
 func TestRefresh(t *testing.T) {
 	s := newStack(t, 0)
 	session := s.session(t, ulgenRoot+"/-/mcp", "jdoe")

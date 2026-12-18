@@ -9,7 +9,11 @@ weight: 30
 ## Which APIs
 
 On a `tools/list`, at most every `INFRAPI_ULGEN_TOOLS_TTL` (5 minutes by
-default), Ülgen asks Kayra with the caller's token:
+default), Ülgen asks Kayra with the caller's token. A `tools/call` does too,
+at once and at most every 10 seconds, when it names a tool Ülgen does not
+hold: the client's list comes from another replica, or an API's tools
+changed since this one listed them. A tool still unknown after it is an
+`unknown tool` error.
 
 1. `GET /apis`: the API groups Kayra knows. Any authenticated caller may
    read them. Kayra's own groups are left out, and so is Ülgen's.

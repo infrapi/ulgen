@@ -76,7 +76,15 @@ type Gateway struct {
 	apis      map[string]*api // by name
 	tools     map[string]*tool
 	refreshed time.Time
+	// forced is when an unknown tool last forced a refresh.
+	forced time.Time
 }
+
+// forceEvery bounds the refreshes an unknown tool forces: a client calling a
+// tool its own list holds, which this replica lists no more, or not yet
+// (another replica listed it, or an API changed since), gets at most one
+// refresh that long; a name made up gets an unknown tool.
+const forceEvery = 10 * time.Second
 
 type callerKey struct{}
 
@@ -171,22 +179,46 @@ func (g *Gateway) Close() {
 // refreshOnList refreshes the APIs and their tools before answering a
 // tools/list, at most every ToolsTTL, and before a tools/call when they
 // were never listed (a client calling from its own list, right after ulgen
-// restarted).
+// restarted) or when the tool is not one they hold: the client's list comes
+// from another replica, or an API's tools changed since this one listed
+// them. That refresh is forced, at most every forceEvery.
 func (g *Gateway) refreshOnList(next mcp.MethodHandler) mcp.MethodHandler {
 	return func(ctx context.Context, method string, req mcp.Request) (mcp.Result, error) {
 		switch method {
 		case "tools/list":
 			g.refresh(ctx, false)
 		case "tools/call":
+			name := ""
+			if r, ok := req.(*mcp.CallToolRequest); ok && r.Params != nil {
+				name = r.Params.Name
+			}
 			g.mu.Lock()
 			never := g.refreshed.IsZero()
+			force := !never && name != "" && !g.holds(name) && g.now().Sub(g.forced) >= forceEvery
+			if force {
+				g.forced = g.now()
+			}
 			g.mu.Unlock()
-			if never {
-				g.refresh(ctx, false)
+			if never || force {
+				g.refresh(ctx, force)
 			}
 		}
 		return next(ctx, method, req)
 	}
+}
+
+// holds tells whether name is a tool ulgen serves, under its prefixed name
+// (the aggregate) or its own (an API's endpoint); g.mu is held.
+func (g *Gateway) holds(name string) bool {
+	if name == listNamespacesTool {
+		return true
+	}
+	for _, t := range g.tools {
+		if t.prefixed.Name == name || t.original == name {
+			return true
+		}
+	}
+	return false
 }
 
 // result labels an answer of Kayra: ok, refused (4xx), error.
